@@ -1381,10 +1381,10 @@ def register_bot_commands():
 
 def _style_prefix(style):
     mapping = {
-        "success": "🟢 ",
-        "danger": "🔴 ",
-        "primary": "🔵 ",
-        "warning": "🟡 ",
+        "success": " ",
+        "danger": " ",
+        "primary": " ",
+        "warning": " ",
     }
     return mapping.get(style, "")
 
@@ -1400,7 +1400,7 @@ def btn(text_label, callback_data=None, url=None, style=None, icon_custom_emoji_
     display_text = text_label
     if style:
         prefix = _style_prefix(style)
-        if prefix and not text_label.startswith(("🟢", "🔴", "🔵", "🟡")):
+        if prefix and not text_label.startswith(("", "", "", "")):
             display_text = f"{prefix}{text_label}"
     extra = {}
     if style is not None:
@@ -1622,7 +1622,7 @@ def main_kb(uid: int) -> types.InlineKeyboardMarkup:
             {"text": "▶️ تشغيل تجريبي", "callback_data": "test_run_user", "style": "success"},
         ],
         [
-            {"text": "📦 تحميل كافة الملفات (ZIP)", "callback_data": "zip_my_files", "style": "primary"},
+            {"text": "📦 تحميل الملفات", "callback_data": "zip_my_files", "style": "primary"},
             {"text": "❓ الأسئلة الشائعة", "callback_data": "faq_menu", "style": "primary"},
         ],
         [
@@ -2055,7 +2055,7 @@ def handle_auto_server_file_upload(msg):
     if fname.endswith((".py", ".js", ".mjs", ".cjs")):
         auto_started, start_msg = run_server_process(srv_updated)
 
-    status_line = "🟢 تم بدء تثبيت المكاتب وتشغيل السيرفر!" if auto_started else f"ℹ️ {escape(start_msg)}"
+    status_line = " تم بدء تثبيت المكاتب وتشغيل السيرفر!" if auto_started else f"ℹ️ {escape(start_msg)}"
     srv_name = srv_updated["name"]
     srv_id = srv_updated["id"]
     text_body = (
