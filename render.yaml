@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: ehab-unified-server-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 120 --keep-alive 5
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: AUTO_RESTART_SERVERS
+        value: "true"
+      - key: KEEPALIVE_INTERVAL
+        value: "600"
+      - key: PANEL_SECRET_KEY
+        generateValue: true
+      - key: FERNET_KEY
+        generateValue: true
+      - key: TELEGRAM_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: ADMIN_USER
+        value: adin
+      - key: ADMIN_PASS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
